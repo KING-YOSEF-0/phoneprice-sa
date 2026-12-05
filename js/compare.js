@@ -7,17 +7,15 @@
   const root=document.getElementById("compareRoot");
   const badge=document.getElementById("compareBadge");
   if(badge) badge.textContent=ids.length;
-
-  if(!phones.length){ root.innerHTML='<div class="empty-state"><h3>No phones to compare</h3><p>Add phones from homepage using Compare checkbox.</p><a href="./index.html" class="btn btn-primary" style="margin-top:12px;display:inline-block">Go Home</a></div>'; return; }
-
+  if(!phones.length){ root.innerHTML='<div class="empty-state"><h3>No phones to compare</h3><p>Add phones from homepage using Compare checkbox.</p><a href="./index.html" class="btn btn-primary" style="margin-top:16px;display:inline-block">Go Home</a></div>'; return; }
   const bestRam=Math.max(...phones.map(p=>Math.max(...p.ram)));
   const bestBat=Math.max(...phones.map(p=>parseInt(p.battery)));
   const bestCam=phones.reduce((a,p)=> (parseInt(p.camera)>parseInt(a.camera)?p:a), phones[0]);
-
-  let html='<table class="compare-table"><thead><tr><th>Spec</th>'+phones.map(p=>`<th><img src="${p.image}" style="height:80px;margin:0 auto"><br>${p.name}<br><span style="color:var(--gold)">${fmt(p.priceSAR)}</span></th>`).join("")+'</tr></thead><tbody>';
+  const bestPrice=Math.min(...phones.map(p=>p.priceSAR));
+  let html='<table class="compare-table"><thead><tr><th>Spec</th>'+phones.map(p=>`<th><img src="${p.image}" style="height:90px;margin:0 auto 8px"><br>${p.name}<br><span style="color:var(--gold)">${fmt(p.priceSAR)}</span></th>`).join("")+'</tr></thead><tbody>';
   const rows=[
     ["Brand",p=>p.brand],
-    ["Price",p=>fmt(p.priceSAR)],
+    ["Price",p=>fmt(p.priceSAR),p=>p.priceSAR===bestPrice],
     ["RAM",p=>p.ram.join("/ ")+" GB",p=>Math.max(...p.ram)===bestRam],
     ["Storage",p=>p.storage.map(s=>s>=1024?'1TB':s+'GB').join("/ ")],
     ["Display",p=>p.display],
@@ -35,9 +33,5 @@
   });
   html+='</tbody></table>';
   root.innerHTML=html;
-
-  document.getElementById("clearBtn").onclick=()=>{
-    localStorage.setItem("compare","[]");
-    location.reload();
-  };
+  document.getElementById("clearBtn").onclick=()=>{ localStorage.setItem("compare","[]"); location.reload(); };
 })();

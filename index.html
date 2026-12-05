@@ -2,63 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PhonePrice.sa - Best Mobile Prices in Saudi Arabia</title>
-<meta name="description" content="Compare mobile phone prices in Saudi Arabia from Jarir, Extra, Noon, Amazon.sa">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PhonePrice.sa - Best Mobile Prices in Saudi Arabia 2026</title>
+<meta name="description" content="Compare mobile phone prices in Saudi Arabia from Jarir, Extra, Noon, Amazon.sa - iPhone 17, Galaxy S26, all in SAR">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<canvas id="particles"></canvas>
-<div class="blob blob1"></div>
-<div class="blob blob2"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="stars" id="stars"></div>
+<div class="gridbg"></div>
 
-<nav class="navbar">
+<nav class="navbar" id="navbar">
   <div class="container">
     <a class="logo" href="./index.html">📱 PhonePrice.sa</a>
     <div class="searchbar" style="position:relative">
       <span>🔍</span>
-      <input id="searchInput" type="text" placeholder="Search phones, brands..." autocomplete="off">
+      <input id="searchInput" type="text" placeholder="Search phones, brands, models..." autocomplete="off">
       <div id="searchHistory" class="search-history"></div>
     </div>
     <div class="nav-actions">
       <button class="btn lang-toggle" id="langToggle">EN / ع</button>
       <button class="btn" id="themeToggle">🌙</button>
-      <a class="btn" href="./compare.html">Compare <span class="badge" id="compareBadge">0</span></a>
+      <a class="btn btn-shine" href="./compare.html">Compare <span class="badge" id="compareBadge">0</span></a>
     </div>
   </div>
 </nav>
 
 <section class="hero">
   <div class="container">
-    <div>
-      <div style="display:inline-block;padding:6px 14px;border-radius:20px;background:rgba(212,175,55,.15);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--gold);margin-bottom:12px">NEW • 2026 • Now in Saudi 🇸🇦</div>
+    <div class="hero-left">
+      <div class="hero-badge"><span class="dot"></span>NEW • 2026 • Now in Saudi 🇸🇦</div>
       <h1>Best Mobile Prices in <span class="gradient-text">Saudi Arabia</span></h1>
-      <p>Compare prices from Jarir, Extra, Noon, Amazon.sa — all in one place. Find your perfect phone at the best price in SAR.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="#latest" class="btn btn-primary">Shop Now</a>
-        <a href="./compare.html" class="btn btn-emerald">Compare Phones</a>
+      <p>Compare prices from <strong>Jarir, Extra, Noon, Amazon.sa</strong> — all in one place. Find your perfect phone at the best price in SAR. Updated daily for 2026.</p>
+      <div class="hero-btns">
+        <a href="#latest" class="btn btn-primary btn-shine ripple">🛍 Shop Now</a>
+        <a href="./compare.html" class="btn btn-emerald btn-shine ripple">⚖ Compare Phones</a>
       </div>
-      <div style="display:flex;gap:24px;margin-top:20px;flex-wrap:wrap">
-        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">📱</span><span style="font-size:13px;color:var(--muted)">80+ Phones</span></div>
-        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">🏪</span><span style="font-size:13px;color:var(--muted)">5 Stores</span></div>
-        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">🔄</span><span style="font-size:13px;color:var(--muted)">Updated 2026</span></div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="ic">📱</div><div class="val"><strong>80+</strong><br>Phones</div></div>
+        <div class="hero-stat"><div class="ic">🏪</div><div class="val"><strong>6</strong><br>Stores</div></div>
+        <div class="hero-stat"><div class="ic">🔄</div><div class="val"><strong>Daily</strong><br>Updated 2026</div></div>
       </div>
     </div>
-    <div class="hero-3d">
-      <div class="phone-3d" id="phone3d">
-        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400" alt="iPhone 17 Pro Max" loading="lazy">
+    <div class="hero-right">
+      <div class="glass-card-float c1">SAR 5,299 - Jarir Lowest</div>
+      <div class="glass-card-float c2">A19 Pro Chip - Fastest Ever</div>
+      <div class="glass-card-float c3">48MP Camera - ProRAW</div>
+      <div class="css-phone" id="phone3d" style="width:320px;height:650px;border-radius:60px;background:linear-gradient(145deg,#d97741,#c2552a,#a83e1a);position:relative;box-shadow:0 40px 80px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <div class="screen" style="width:296px;height:626px;border-radius:46px;background:linear-gradient(135deg,#1a2a6c,#b21f1f,#fdbb2d);position:relative;overflow:hidden;">
+          <div class="island" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:110px;height:32px;background:#000;border-radius:20px;z-index:5;"></div>
+          <div class="time" style="position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:56px;font-weight:700;color:#fff;z-index:2;">9:41</div>
+          <div class="date" style="position:absolute;top:130px;left:50%;transform:translateX(-50%);font-size:14px;color:rgba(255,255,255,.85);z-index:2;">Tuesday, 2026</div>
+          <div class="icons" style="position:absolute;top:170px;left:50%;transform:translateX(-50%);width:260px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:2;">
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">📞</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">💬</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">📷</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">🎵</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">🗺</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">⚙</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">🛒</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">📱</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">🎮</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">📚</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">🌤</div>
+            <div class="ic" style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:22px;">💳</div>
+          </div>
+          <div class="homebar" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:120px;height:5px;background:rgba(255,255,255,.7);border-radius:3px;z-index:2;"></div>
+        </div>
       </div>
+      <div class="phone-label">iPhone 17 Pro Max - Cosmic Orange</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    iPhone 17 Pro Max • Galaxy S26 Ultra • Honor Magic 7 Pro • Pixel 10 Pro • Xiaomi 17 Pro • OnePlus 14 • Huawei Mate 70 • Galaxy Z Fold 7 • iPhone 17 Pro • Galaxy S26 • Xiaomi 15 Ultra • Pixel 9 Pro XL •
+    iPhone 17 Pro Max • Galaxy S26 Ultra • Honor Magic 7 Pro • Pixel 10 Pro • Xiaomi 17 Pro • OnePlus 14 • Huawei Mate 70 • Galaxy Z Fold 7 • iPhone 17 Pro • Galaxy S26 • Xiaomi 15 Ultra • Pixel 9 Pro XL •
+  </div>
+</div>
+
+<section class="section deal-banner">
+  <div class="container">
+    <div class="deal-inner">
+      <div class="deal-left">
+        <span class="deal-dot"></span>
+        <div><div class="deal-title">DEAL OF THE DAY • LIVE</div><div class="deal-sub">iPhone 17 Pro Max — SAR 5,299 (Save SAR 500)</div></div>
+      </div>
+      <div id="countdown">--:--:--</div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="filter-bar">
+    <div class="filter-bar glass">
       <div class="brand-btns" id="brandBtns"></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <label style="font-size:13px;color:var(--muted)">Price: Up to <span id="priceVal">7000</span> SAR</label>
@@ -72,28 +115,9 @@
   </div>
 </section>
 
-<div style="background:linear-gradient(90deg,var(--gold),var(--emerald));padding:10px 0;overflow:hidden;white-space:nowrap">
-  <div style="display:inline-block;animation:marquee 25s linear infinite;font-weight:700;color:#000">
-    iPhone 17 Pro Max • Galaxy S26 Ultra • Honor Magic 7 Pro • Pixel 10 Pro • Xiaomi 17 Pro • OnePlus 14 • Huawei Mate 70 • Galaxy Z Fold 7 • 
-  </div>
-</div>
-
-<section class="section" style="padding:20px 0">
-  <div class="container">
-    <div style="background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(212,175,55,.15));border:1px solid rgba(239,68,68,.4);border-radius:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;animation:pulse 1.5s infinite"></span>
-        <strong style="color:#ef4444">DEAL OF THE DAY • LIVE</strong>
-        <span style="color:var(--muted)">iPhone 17 Pro Max — SAR 5,299 (Save SAR 500)</span>
-      </div>
-      <div id="countdown" style="font-weight:800;color:var(--gold);font-size:18px"></div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="trending">
   <div class="container">
-    <h2 class="section-title"><span class="dot"></span>Trending in Saudi</h2>
+    <h2 class="section-title"><span class="dot"></span>Trending in Saudi 2026</h2>
     <div class="h-scroll" id="trendingGrid"></div>
   </div>
 </section>
@@ -102,7 +126,7 @@
   <div class="container">
     <h2 class="section-title"><span class="dot"></span>Latest Phones</h2>
     <div class="phone-grid" id="latestGrid"></div>
-    <div class="load-more"><button class="btn btn-primary" id="loadMore">Load More</button></div>
+    <div class="load-more"><button class="btn btn-primary btn-shine" id="loadMore">Load More</button></div>
   </div>
 </section>
 
@@ -122,24 +146,27 @@
 
 <section class="section" id="flagship">
   <div class="container">
-    <h2 class="section-title"><span class="dot"></span>Flagship Zone</h2>
+    <h2 class="section-title"><span class="dot"></span>Flagship Zone 2026</h2>
     <div class="phone-grid" id="flagshipGrid"></div>
   </div>
 </section>
 
 <footer class="footer">
-  <div class="container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;margin-bottom:24px">
-    <div><h4 style="color:var(--gold);margin-bottom:8px">About</h4><p style="color:var(--muted);font-size:13px">Saudi Arabia's best mobile price comparison. Updated daily 2026.</p></div>
-    <div><h4 style="color:var(--gold);margin-bottom:8px">Brands</h4><p style="color:var(--muted);font-size:13px">Apple, Samsung, Xiaomi, Honor, Huawei, OnePlus, Google, Nothing</p></div>
-    <div><h4 style="color:var(--gold);margin-bottom:8px">Stores</h4><p style="color:var(--muted);font-size:13px">Jarir, Extra, Noon, Amazon.sa, STC, Mobily</p></div>
-    <div><h4 style="color:var(--gold);margin-bottom:8px">Follow Us</h4><p style="color:var(--muted);font-size:13px">Twitter, Instagram, Telegram</p></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>About</h4><p>Saudi Arabia's best mobile price comparison. Updated daily 2026. Compare Jarir, Extra, Noon, Amazon.sa in SAR.</p></div>
+      <div><h4>Brands</h4><p>Apple, Samsung, Xiaomi, Honor, Huawei, OnePlus, Google, Nothing, Vivo, Oppo, Realme, Motorola</p></div>
+      <div><h4>Stores</h4><p>Jarir Bookstore, Extra, Noon, Amazon.sa, STC, Mobily</p></div>
+      <div><h4>Follow Us</h4><p>Twitter, Instagram, Telegram, WhatsApp</p><div class="social"><a href="#">𝕏</a><a href="#">IG</a><a href="#">TG</a></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 PhonePrice.sa — Best Mobile Prices in Saudi Arabia<br>Made for Saudi Arabia 🇸🇦 • Last Updated: 2026<br>Prices may vary. Compare before you buy.</div>
   </div>
-  <div class="container">© 2026 PhonePrice.sa — Best Mobile Prices in Saudi Arabia<br>Made for Saudi Arabia  • Last Updated: 2026<br>Prices may vary. Compare before you buy.</div>
 </footer>
+
+<button id="backTop">↑</button>
 
 <script src="./js/data.js"></script>
 <script src="./js/app.js"></script>
-<button id="backTop" style="position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--emerald));color:#000;font-size:20px;border:none;cursor:pointer;display:none;z-index:99;box-shadow:0 4px 20px rgba(212,175,55,.4)">^</button>
 <script>
 (function(){
   // countdown to midnight
@@ -154,13 +181,103 @@
   tick(); setInterval(tick,1000);
   // back to top
   const bt=document.getElementById('backTop');
-  window.addEventListener('scroll',()=>{ bt.style.display=window.scrollY>400?'block':'none'; });
+  window.addEventListener('scroll',()=>{ bt.style.display=window.scrollY>400?'flex':'none'; });
   bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   // navbar shrink
-  const nb=document.querySelector('.navbar');
-  window.addEventListener('scroll',()=>{ nb.style.padding=window.scrollY>50?'8px 0':'14px 0'; });
+  const nb=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>{ nb.classList.toggle('scrolled',window.scrollY>50); });
+  // scroll progress
+  const sp=document.getElementById('scrollProgress');
+  window.addEventListener('scroll',()=>{ const h=document.documentElement; sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'; });
+  // stars
+  const stars=document.getElementById('stars');
+  for(let i=0;i<120;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=Math.random()*.7+.2;stars.appendChild(s);}
+  // 3D tilt on hero phone
+  const phone=document.getElementById('phone3d');
+  document.addEventListener('mousemove',e=>{
+    const x=(e.clientX/innerWidth-.5)*12;
+    const y=(e.clientY/innerHeight-.5)*12;
+    phone.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
 })();
 </script>
 
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Featured 2026 Releases</h2>
+    <div class="phone-grid" id="featuredGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Best Camera Phones 2026</h2>
+    <div class="phone-grid" id="cameraGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Best Battery Life</h2>
+    <div class="phone-grid" id="batteryGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Budget Picks Under 1000 SAR</h2>
+    <div class="phone-grid" id="budgetGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Premium Over 4000 SAR</h2>
+    <div class="phone-grid" id="premiumGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Foldable Phones</h2>
+    <div class="phone-grid" id="foldGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Gaming Phones</h2>
+    <div class="phone-grid" id="gamingGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Compact Phones</h2>
+    <div class="phone-grid" id="compactGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>5G Phones</h2>
+    <div class="phone-grid" id="fivegGrid"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="glass" style="padding:40px;text-align:center">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:36px;margin-bottom:12px">Why PhonePrice.sa?</h2>
+      <p style="color:var(--muted);max-width:700px;margin:0 auto 24px">We compare prices from Jarir, Extra, Noon, Amazon.sa, STC and Mobily so you always get the best deal in Saudi Arabia. Updated daily for 2026.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px">
+        <div class="glass" style="padding:24px"><div style="font-size:32px;margin-bottom:8px">🔍</div><h4>Live Search</h4><p style="color:var(--muted);font-size:13px;margin-top:6px">Type and find instantly</p></div>
+        <div class="glass" style="padding:24px"><div style="font-size:32px;margin-bottom:8px">⚖</div><h4>Compare 3 Phones</h4><p style="color:var(--muted);font-size:13px;margin-top:6px">Side by side specs</p></div>
+        <div class="glass" style="padding:24px"><div style="font-size:32px;margin-bottom:8px">💰</div><h4>Best Prices</h4><p style="color:var(--muted);font-size:13px;margin-top:6px">Lowest SAR guaranteed</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Frequently Asked Questions</h2>
+    <div class="glass" style="padding:24px;margin-bottom:12px"><h4 style="color:var(--gold)">How often are prices updated?</h4><p style="color:var(--muted);margin-top:6px;font-size:14px">Prices are updated daily from Jarir, Extra, Noon and Amazon.sa.</p></div>
+    <div class="glass" style="padding:24px;margin-bottom:12px"><h4 style="color:var(--gold)">Is this free to use?</h4><p style="color:var(--muted);margin-top:6px;font-size:14px">Yes, completely free. No login required.</p></div>
+    <div class="glass" style="padding:24px;margin-bottom:12px"><h4 style="color:var(--gold)">Can I compare phones?</h4><p style="color:var(--muted);margin-top:6px;font-size:14px">Yes, select up to 3 phones using the Compare checkbox.</p></div>
+    <div class="glass" style="padding:24px;margin-bottom:12px"><h4 style="color:var(--gold)">Are prices in SAR?</h4><p style="color:var(--muted);margin-top:6px;font-size:14px">All prices are displayed in Saudi Riyal (SAR).</p></div>
+    <div class="glass" style="padding:24px;margin-bottom:12px"><h4 style="color:var(--gold)">Do you sell phones?</h4><p style="color:var(--muted);margin-top:6px;font-size:14px">We are a price comparison site. We link to Jarir, Extra, Noon and Amazon.sa.</p></div>
+  </div>
+</section>
 </body>
 </html>
