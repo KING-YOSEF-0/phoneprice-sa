@@ -104,3 +104,15 @@ canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 .detail-price{font-size:40px;font-weight:800;color:var(--gold);margin:16px 0}
 .similar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
 @media(max-width:768px){.detail-hero{grid-template-columns:1fr}.similar-grid{grid-template-columns:repeat(2,1fr)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.phone-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+.phone-card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.phone-card .card-price{transition:transform .3s}
+.phone-card:hover .card-price{transform:scale(1.05)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:scale(1.05)}
+.card-img-wrap{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.2))}
+.light .card-img-wrap{background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.08))}
+.badge-new2026{background:#10b981;color:#fff}
+.badge-hot{background:#ef4444;color:#fff}
