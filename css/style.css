@@ -50,7 +50,7 @@ img{max-width:100%;display:block}
 .badge{background:linear-gradient(135deg,var(--gold),var(--emerald));color:#000;border-radius:50%;width:22px;height:22px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 8px rgba(212,175,55,.4)}
 
 /* ===== HERO ===== */
-.hero{padding:60px 0 40px;position:relative;min-height:80vh;display:flex;align-items:center}
+.hero{padding:60px 0 40px;position:relative;min-height:80vh;display:flex;align-items:center;background:#0A0A0A}
 .hero .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .hero-left{position:relative;z-index:3}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:30px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);font-size:13px;font-weight:700;color:var(--gold);margin-bottom:20px;backdrop-filter:blur(10px);animation:badgePulse 3s ease-in-out infinite}
@@ -60,6 +60,8 @@ img{max-width:100%;display:block}
 @keyframes gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero p{color:var(--muted);font-size:19px;margin-bottom:28px;max-width:520px;line-height:1.6}
 .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-btns .btn{padding:16px 32px;font-size:16px;font-weight:700;transition:transform .2s}
+.hero-btns .btn:hover{transform:scale(1.05)}
 .hero-stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
 .hero-stat{display:flex;align-items:center;gap:10px}
 .hero-stat .ic{width:40px;height:40px;border-radius:12px;background:rgba(212,175,55,.12);display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(212,175,55,.2)}
@@ -320,7 +322,7 @@ img{max-width:100%;display:block}
 .badge{background:linear-gradient(135deg,var(--gold),var(--emerald));color:#000;border-radius:50%;width:22px;height:22px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 8px rgba(212,175,55,.4)}
 
 /* ===== HERO ===== */
-.hero{padding:60px 0 40px;position:relative;min-height:80vh;display:flex;align-items:center}
+.hero{padding:60px 0 40px;position:relative;min-height:80vh;display:flex;align-items:center;background:#0A0A0A}
 .hero .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .hero-left{position:relative;z-index:3}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:30px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);font-size:13px;font-weight:700;color:var(--gold);margin-bottom:20px;backdrop-filter:blur(10px);animation:badgePulse 3s ease-in-out infinite}
@@ -330,6 +332,8 @@ img{max-width:100%;display:block}
 @keyframes gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero p{color:var(--muted);font-size:19px;margin-bottom:28px;max-width:520px;line-height:1.6}
 .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-btns .btn{padding:16px 32px;font-size:16px;font-weight:700;transition:transform .2s}
+.hero-btns .btn:hover{transform:scale(1.05)}
 .hero-stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
 .hero-stat{display:flex;align-items:center;gap:10px}
 .hero-stat .ic{width:40px;height:40px;border-radius:12px;background:rgba(212,175,55,.12);display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(212,175,55,.2)}
