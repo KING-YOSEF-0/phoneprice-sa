@@ -6,6 +6,7 @@
   const fmt = n => "SAR " + Number(n).toLocaleString("en-US");
 
   // Compare storage
+  (function(){try{const c=JSON.parse(localStorage.getItem("compare")||"[]");if(!Array.isArray(c)||c.some(x=>typeof x!=="number"))localStorage.setItem("compare","[]");}catch(e){localStorage.setItem("compare","[]");}})();
   const getCompare = ()=> JSON.parse(localStorage.getItem("compare")||"[]");
   const setCompare = a => { localStorage.setItem("compare",JSON.stringify(a)); updateBadge(); };
   function updateBadge(){ const b=$("#compareBadge"); if(b) b.textContent=getCompare().length; }
