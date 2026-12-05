@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhonePrice.sa - Best Mobile Prices in Saudi Arabia</title>
+<meta name="description" content="Compare mobile phone prices in Saudi Arabia from Jarir, Extra, Noon, Amazon.sa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="logo" href="./index.html">📱 PhonePrice.sa</a>
+    <div class="searchbar" style="position:relative">
+      <span>🔍</span>
+      <input id="searchInput" type="text" placeholder="Search phones, brands..." autocomplete="off">
+      <div id="searchHistory" class="search-history"></div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn lang-toggle" id="langToggle">EN / ع</button>
+      <button class="btn" id="themeToggle">🌙</button>
+      <a class="btn" href="./compare.html">Compare <span class="badge" id="compareBadge">0</span></a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>Best Mobile Prices in <span class="gradient-text">Saudi Arabia</span></h1>
+      <p>Compare prices from Jarir, Extra, Noon, Amazon.sa — all in one place. Find your perfect phone at the best price in SAR.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#latest" class="btn btn-primary">Shop Now</a>
+        <a href="./compare.html" class="btn btn-emerald">Compare Phones</a>
+      </div>
+    </div>
+    <div class="hero-3d">
+      <div class="phone-3d" id="phone3d">
+        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400" alt="iPhone 16 Pro Max" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="brand-btns" id="brandBtns"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label style="font-size:13px;color:var(--muted)">Price: <span id="priceVal">7000</span> SAR</label>
+        <input type="range" id="priceRange" min="200" max="7000" value="7000" style="width:160px">
+      </div>
+      <select id="ramFilter"><option value="">RAM</option><option value="4">4GB</option><option value="6">6GB</option><option value="8">8GB</option><option value="12">12GB</option><option value="16">16GB</option></select>
+      <select id="storageFilter"><option value="">Storage</option><option value="64">64GB</option><option value="128">128GB</option><option value="256">256GB</option><option value="512">512GB</option><option value="1024">1TB</option></select>
+      <select id="storeFilter"><option value="">All Stores</option><option value="Jarir Bookstore">Jarir</option><option value="Extra">Extra</option><option value="Noon">Noon</option><option value="Amazon.sa">Amazon.sa</option></select>
+      <select id="sortSelect"><option value="latest">Latest</option><option value="price-asc">Price Low→High</option><option value="price-desc">Price High→Low</option><option value="popular">Popular</option></select>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trending">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Trending in Saudi</h2>
+    <div class="h-scroll" id="trendingGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="latest">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Latest Phones</h2>
+    <div class="phone-grid" id="latestGrid"></div>
+    <div class="load-more"><button class="btn btn-primary" id="loadMore">Load More</button></div>
+  </div>
+</section>
+
+<section class="section" id="under1500">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Best Under 1500 SAR</h2>
+    <div class="phone-grid" id="under1500Grid"></div>
+  </div>
+</section>
+
+<section class="section" id="under3000">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Best Under 3000 SAR</h2>
+    <div class="phone-grid" id="under3000Grid"></div>
+  </div>
+</section>
+
+<section class="section" id="flagship">
+  <div class="container">
+    <h2 class="section-title"><span class="dot"></span>Flagship Zone</h2>
+    <div class="phone-grid" id="flagshipGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">© 2025 PhonePrice.sa — Best Mobile Prices in Saudi Arabia<br>Prices may vary. Compare before you buy.</div>
+</footer>
+
+<script src="./js/data.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
